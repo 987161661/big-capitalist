@@ -1,0 +1,53 @@
+# Godot 4.x specific ignores
+.godot/
+*.import
+.import/
+
+# Build outputs
+bin/
+
+# Environment and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE and editor files
+.vscode/
+.idea/
+*.code-workspace
+
+# Trae/Skills directory (external tools)
+.trae/
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+
+# Logs
+*.log
+
+# User-specific files
+*.user
+*.tres.user
+*.tscn.user
+
+# Export templates (optional, often large)
+export_templates/
+
+# HTML5 exports (optional)
+html5/
+
+# Android exports (optional)
+android/
+
+# iOS exports (optional)
+ios/
+
+# Snap packages (optional)
+snap/
+
+# Linux universal builds (optional)
+linux/
