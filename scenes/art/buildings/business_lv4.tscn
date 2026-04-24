@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(0.62, 1.55, 0.62)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.4, 1.02, 0.4)
+
+[sub_resource type="CylinderMesh" id="3"]
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.56
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.56, 0.16, 0.08)
+
+[node name="BusinessLv4" type="Node3D"]
+
+[node name="LandmarkTower" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+position = Vector3(-0.12, 0.78, 0)
+
+[node name="AnnexTower" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(0.28, 0.5, 0.12)
+
+[node name="Antenna" type="MeshInstance3D" parent="."]
+mesh = SubResource("3")
+position = Vector3(-0.12, 1.62, 0)
+
+[node name="Ribbon" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(0.08, 1.18, 0.32)

@@ -1,0 +1,491 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4wu8vy3s5qr6"]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui_controller.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/map_display.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/bank.tscn" id="4"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameView" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatusPanel" type="Panel" parent="CanvasLayer/GameView"]
+layout_mode = 1
+z_index = 20
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 330.0
+offset_bottom = 286.0
+
+[node name="StatusRibbon" type="TextureRect" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 40.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusCorner" type="TextureRect" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -44.0
+offset_right = -8.0
+offset_bottom = -8.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 300.0
+offset_bottom = 36.0
+text = "当前: 玩家1"
+
+[node name="ModeLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 34.0
+offset_right = 300.0
+offset_bottom = 54.0
+text = "模式: 本地热座"
+
+[node name="TurnIcon" type="TextureRect" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 58.0
+offset_right = 42.0
+offset_bottom = 82.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TurnLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 57.0
+offset_right = 300.0
+offset_bottom = 87.0
+text = "回合: 1"
+
+[node name="ActionPointsIcon" type="TextureRect" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 92.0
+offset_right = 42.0
+offset_bottom = 116.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActionPointsLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 92.0
+offset_right = 300.0
+offset_bottom = 122.0
+text = "行动点: 10.0"
+
+[node name="CashIcon" type="TextureRect" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 126.0
+offset_right = 42.0
+offset_bottom = 150.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CashLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 126.0
+offset_right = 300.0
+offset_bottom = 156.0
+text = "金币: G10000"
+
+[node name="AssetsIcon" type="TextureRect" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 160.0
+offset_right = 42.0
+offset_bottom = 184.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AssetsLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 160.0
+offset_right = 310.0
+offset_bottom = 186.0
+text = "总资产: G10000"
+
+[node name="FinanceLineLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 194.0
+offset_right = 310.0
+offset_bottom = 216.0
+text = "利息: G0  最高收费: G0"
+
+[node name="RiskLineLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 220.0
+offset_right = 310.0
+offset_bottom = 244.0
+text = "风险: 安全"
+
+[node name="BankButton" type="Button" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 204.0
+offset_top = 246.0
+offset_right = 306.0
+offset_bottom = 276.0
+text = "银行(B)"
+
+[node name="StatusHintLabel" type="Label" parent="CanvasLayer/GameView/StatusPanel"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 248.0
+offset_right = 310.0
+offset_bottom = 274.0
+text = "B: 银行  Tab: 资产面板"
+
+[node name="TileInfoPanel" type="Panel" parent="CanvasLayer/GameView"]
+layout_mode = 1
+z_index = 20
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = 244.0
+
+[node name="TileRibbon" type="TextureRect" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 190.0
+offset_bottom = 40.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TileCorner" type="TextureRect" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -44.0
+offset_right = -8.0
+offset_bottom = -8.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TileTypeBadge" type="Label" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 56.0
+offset_top = 16.0
+offset_right = 160.0
+offset_bottom = 40.0
+text = "商业区"
+horizontal_alignment = 1
+
+[node name="TileTypeIcon" type="TextureRect" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 46.0
+offset_bottom = 42.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TileName" type="Label" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 46.0
+offset_right = 308.0
+offset_bottom = 82.0
+text = "地格名称"
+
+[node name="TilePrice" type="Label" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 94.0
+offset_right = 308.0
+offset_bottom = 126.0
+text = "价格: G0"
+
+[node name="TileDivider" type="TextureRect" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 28.0
+offset_top = 122.0
+offset_right = 292.0
+offset_bottom = 136.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TileOwner" type="Label" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 132.0
+offset_right = 308.0
+offset_bottom = 164.0
+text = "所有者: 无"
+
+[node name="TileHint" type="Label" parent="CanvasLayer/GameView/TileInfoPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 174.0
+offset_right = 308.0
+offset_bottom = 222.0
+text = "回车: 交互"
+autowrap_mode = 2
+
+[node name="EventLog" type="RichTextLabel" parent="CanvasLayer/GameView"]
+layout_mode = 1
+z_index = 20
+anchor_right = 0.0
+offset_left = 10.0
+offset_top = 300.0
+offset_right = 330.0
+offset_bottom = -10.0
+bbcode_enabled = true
+scroll_following = true
+
+[node name="AssetPanel" type="Panel" parent="CanvasLayer/GameView"]
+visible = false
+layout_mode = 1
+z_index = 30
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="AssetRibbon" type="TextureRect" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 206.0
+offset_bottom = 44.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AssetCorner" type="TextureRect" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = -10.0
+offset_bottom = -10.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AssetTitle" type="Label" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 58.0
+offset_top = 18.0
+offset_right = 320.0
+offset_bottom = 50.0
+text = "资产总览"
+
+[node name="AssetHeaderIcon" type="TextureRect" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 48.0
+offset_bottom = 44.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AssetSubtitle" type="Label" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 320.0
+offset_bottom = 76.0
+text = "查看排名、现金和地产构成"
+
+[node name="RankingLabel" type="RichTextLabel" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 88.0
+offset_right = 320.0
+offset_bottom = 260.0
+bbcode_enabled = true
+scroll_active = false
+
+[node name="AssetDivider" type="TextureRect" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 252.0
+offset_right = 320.0
+offset_bottom = 268.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PropertyLabel" type="RichTextLabel" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 272.0
+offset_right = 320.0
+offset_bottom = 530.0
+bbcode_enabled = true
+scroll_active = false
+
+[node name="AssetHintLabel" type="Label" parent="CanvasLayer/GameView/AssetPanel"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 540.0
+offset_right = 320.0
+offset_bottom = 566.0
+text = "再次按 Tab 关闭"
+
+[node name="InteractionDialog" type="Panel" parent="CanvasLayer/GameView"]
+visible = false
+layout_mode = 1
+z_index = 40
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogBackdrop" type="ColorRect" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.14)
+
+[node name="DialogCard" type="Panel" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogRibbon" type="Panel" parent="CanvasLayer/GameView/InteractionDialog/DialogCard"]
+layout_mode = 1
+offset_left = 22.0
+offset_top = -18.0
+offset_right = 418.0
+offset_bottom = 34.0
+
+[node name="DialogTitle" type="Label" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 416.0
+offset_bottom = 50.0
+text = "交互确认"
+horizontal_alignment = 1
+
+[node name="DialogSubtitle" type="Label" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 44.0
+offset_right = 416.0
+offset_bottom = 66.0
+text = "确认后将立即执行"
+horizontal_alignment = 1
+
+[node name="DialogDescription" type="Label" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 416.0
+offset_bottom = 132.0
+text = "是否执行当前地格操作？"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="YesButton" type="Button" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+offset_left = 64.0
+offset_top = 148.0
+offset_right = 194.0
+offset_bottom = 194.0
+text = "是"
+
+[node name="NoButton" type="Button" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+offset_left = 246.0
+offset_top = 148.0
+offset_right = 376.0
+offset_bottom = 194.0
+text = "否"
+
+[node name="DialogHint" type="Label" parent="CanvasLayer/GameView/InteractionDialog"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 200.0
+offset_right = 416.0
+offset_bottom = 222.0
+text = "左右方向键切换，回车确认，Esc 取消"
+horizontal_alignment = 1
+
+[node name="BankPanel" parent="CanvasLayer/GameView" instance=ExtResource("4")]
+visible = false
+layout_mode = 1
+z_index = 45
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -180.0
+offset_right = 240.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapDisplay" type="Control" parent="CanvasLayer/GameView"]
+layout_mode = 1
+z_index = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3")
+
+[node name="UIController" type="Control" parent="CanvasLayer"]
+script = ExtResource("2")

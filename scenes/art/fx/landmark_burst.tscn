@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="TorusMesh" id="1"]
+inner_radius = 0.28
+outer_radius = 0.42
+ring_segments = 20
+sides = 16
+
+[sub_resource type="CylinderMesh" id="2"]
+top_radius = 0.05
+bottom_radius = 0.07
+height = 0.65
+
+[sub_resource type="SphereMesh" id="3"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.12, 0.5, 0.12)
+
+[node name="LandmarkBurst" type="Node3D"]
+
+[node name="CrownHalo" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+position = Vector3(0, 0.66, 0)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="SpireA" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(0.28, 0.44, 0)
+
+[node name="SpireB" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(-0.28, 0.44, 0)
+
+[node name="SpireC" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(0, 0.44, 0.28)
+
+[node name="Star" type="MeshInstance3D" parent="."]
+mesh = SubResource("3")
+position = Vector3(0, 0.88, 0)
+
+[node name="Column" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(0, 0.26, 0)

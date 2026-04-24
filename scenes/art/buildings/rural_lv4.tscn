@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="CylinderMesh" id="1"]
+top_radius = 0.22
+bottom_radius = 0.26
+height = 0.84
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.54, 0.36, 0.36)
+
+[sub_resource type="CylinderMesh" id="3"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.12
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.6, 0.08, 0.06)
+
+[node name="RuralLv4" type="Node3D"]
+
+[node name="LandmarkSilo" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+position = Vector3(-0.12, 0.46, 0)
+
+[node name="GrandBarn" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(0.18, 0.22, 0.08)
+
+[node name="HayBale" type="MeshInstance3D" parent="."]
+mesh = SubResource("3")
+position = Vector3(0.28, 0.12, -0.18)
+
+[node name="Fence" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(0.04, 0.14, 0.3)

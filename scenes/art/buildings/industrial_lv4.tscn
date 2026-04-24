@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(0.82, 0.56, 0.54)
+
+[sub_resource type="CylinderMesh" id="2"]
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.88
+
+[sub_resource type="CylinderMesh" id="3"]
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.72
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.28, 0.22, 0.28)
+
+[node name="IndustrialLv4" type="Node3D"]
+
+[node name="MegaFactory" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+position = Vector3(0, 0.28, 0)
+
+[node name="MainStack" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(-0.18, 0.78, -0.08)
+
+[node name="SecondStack" type="MeshInstance3D" parent="."]
+mesh = SubResource("3")
+position = Vector3(0.18, 0.7, -0.02)
+
+[node name="Cargo" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(0.24, 0.18, 0.18)

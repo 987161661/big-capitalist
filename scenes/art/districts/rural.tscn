@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="CylinderMesh" id="1"]
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.34
+
+[sub_resource type="SphereMesh" id="2"]
+radius = 0.28
+height = 0.56
+
+[sub_resource type="CylinderMesh" id="3"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.2
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.68, 0.08, 0.06)
+
+[node name="RuralDistrictProp" type="Node3D"]
+
+[node name="TreeTrunk" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+position = Vector3(-0.1, 0.3, 0.02)
+
+[node name="TreeCrown" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(-0.1, 0.62, 0.02)
+
+[node name="HayBale" type="MeshInstance3D" parent="."]
+mesh = SubResource("3")
+position = Vector3(0.26, 0.2, -0.12)
+
+[node name="Fence" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(0.08, 0.2, 0.3)

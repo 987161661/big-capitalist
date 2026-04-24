@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="CylinderMesh" id="1"]
+top_radius = 3.8
+bottom_radius = 4.3
+height = 0.24
+
+[sub_resource type="CylinderMesh" id="2"]
+top_radius = 1.15
+bottom_radius = 1.45
+height = 0.9
+
+[sub_resource type="SphereMesh" id="3"]
+radius = 0.44
+height = 0.88
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(0.28, 0.9, 0.28)
+
+[node name="Centerpiece" type="Node3D"]
+
+[node name="Plaza" type="MeshInstance3D" parent="."]
+mesh = SubResource("1")
+position = Vector3(0, 0.02, 0)
+
+[node name="FountainBase" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(0, 0.46, 0)
+
+[node name="Crystal" type="MeshInstance3D" parent="."]
+mesh = SubResource("3")
+position = Vector3(0, 1.18, 0)
+
+[node name="BannerNorth" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(1.8, 0.52, 0)
+
+[node name="BannerSouth" type="MeshInstance3D" parent="."]
+mesh = SubResource("4")
+position = Vector3(-1.8, 0.52, 0)
